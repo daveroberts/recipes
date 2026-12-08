@@ -107,7 +107,7 @@ export async function generate({ categories = [], recipes = [] } = {}) {
     output += /*html*/`
       <a
         class="recipe-list-item"
-        data-categories="${JSON.stringify(recipe.categories).replace(/"/g, `&quot;`)}"
+        data-categories="${JSON.stringify(recipe.categories || []).replace(/"/g, `&quot;`)}"
         data-ingredients="${JSON.stringify(recipe.versions.map(v => v.ingredients || []).flat()).replace(/"/g, `&quot;`)}"
         data-recipe-name="${recipe.name}"
         href="recipe/${recipe.pathname}.html"

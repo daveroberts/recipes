@@ -40,6 +40,11 @@ for (let recipe of state.recipes) {
   }
   state.recipe = recipe;
   let recipe_rendered_html = await recipe_builder.generate(recipe)
+  if (!recipe_rendered_html){
+    console.log(`COULD NOT RENDER RECIPE: ${recipe.name}`)
+    console.log(JSON.stringify(recipe))
+    continue
+  }
   let output_file = path.join(OUTPUT_DIR, "recipe", recipe.pathname + ".html")
   fs.writeFileSync(output_file, recipe_rendered_html);
 }
