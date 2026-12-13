@@ -16,7 +16,7 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "browser-sync": "^2.27.7",
+    "browser-sync": "^3.0.4",
     "concurrently": "^10.1.0",
     "ejs": "^7.0.2",
     "esbuild": "^0.28.2",

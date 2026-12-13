@@ -1,4 +1,3 @@
-import * as fs from 'node:fs';
 import category_to_icon from "../icons.json" with { type: 'json'};
 import sharp from 'sharp';
 

@@ -46,6 +46,7 @@ for (let recipe of state.recipes) {
     continue
   }
   let output_file = path.join(OUTPUT_DIR, "recipe", recipe.pathname + ".html")
+  fs.mkdirSync(path.dirname(output_file), { recursive: true });
   fs.writeFileSync(output_file, recipe_rendered_html);
 }
 

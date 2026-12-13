@@ -1,6 +1,10 @@
 import category_to_icon from "../icons.json" with { type: 'json'};
 
 export async function generate(recipe){
+  const normalizedPathname = recipe.pathname.replace(/\\/g, "/");
+  const segments = normalizedPathname.split("/");
+  const rootPrefix = "../".repeat(segments.length);
+  const filename = segments[segments.length - 1];
   let output = ``
   output += /*html*/`<!doctype html>
 <html lang="en">
@@ -8,14 +12,14 @@ export async function generate(recipe){
     <meta charset="utf-8" />
     <meta name="description" content="${ recipe.name }" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="stylesheet" type="text/css" href="../index.css" />
+    <link rel="stylesheet" type="text/css" href="${rootPrefix}index.css" />
     <title>${recipe.name}</title>
   </head>
   <body>
-    <a href="../">← Back to recipe list</a>
+    <a href="${rootPrefix}">← Back to recipe list</a>
     <div style="margin: 1em 0">
       <span style="display: flex; align-items: center; column-gap: 10pt">
-        <a class="recipe-title" href="${recipe.pathname}.html"
+        <a class="recipe-title" href="${filename}.html"
           >${recipe.name}</a>`
 if (recipe.categories){
   for(let category of recipe.categories){
@@ -25,7 +29,7 @@ if (recipe.categories){
     </div>
     <div>`
 const LF = "%0D%0A"
-let link = `https://daveroberts.github.io/recipes/build/recipe/${recipe.pathname}.html`
+let link = encodeURI(`https://daveroberts.github.io/recipes/build/recipe/${normalizedPathname}.html`)
 let body = recipe.name + LF + link + LF + recipe.versions.map(v => `${v?.name ||""}${LF}${v?.ingredients?.join(LF)}${LF}${LF}${v?.instructions?.join(LF)}`).join(LF)
   output += /*html*/`<a target="_blank"
     href="mailto:?subject=Recipe: ${recipe.name}&body=${body}">Share Recipe 📧</a></div>`
@@ -65,7 +69,7 @@ let body = recipe.name + LF + link + LF + recipe.versions.map(v => `${v?.name ||
       }
     output += /*html*/`</div>`
   }
-  output += /*html*/`<script type="text/javascript" src="../bundle.js"></script>
+  output += /*html*/`<script type="text/javascript" src="${rootPrefix}bundle.js"></script>
   </body>
 </html>`
   return output

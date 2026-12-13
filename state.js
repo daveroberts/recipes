@@ -1,14 +1,15 @@
 import * as fs from 'node:fs';
 import * as path from 'path';
 import * as libyaml from 'yaml'
-let recipe_files = fs.readdirSync("./recipes/")
-import category_to_icon from "./icons.json" with { type: 'json'};
+let recipe_files = fs.readdirSync("./recipes/", { recursive: true, withFileTypes: true }).filter(entry => entry.isFile()).map(entry => path.join(path.relative("./recipes/", entry.parentPath), entry.name));
+
+import _category_to_icon from "./icons.json" with { type: 'json'};
 export async function generate_state(){
   let state = {};
   let recipes = []
   for(let recipe_file of recipe_files){
     let recipe = libyaml.parse(fs.readFileSync(path.join('recipes', recipe_file)).toString())
-    recipe.pathname = recipe_file.replace(/\.yaml$/, "")
+    recipe.pathname = recipe_file.replace(/\.yaml$/, "").split(path.sep).join("/")
     recipes.push(recipe)
   }
   let categories = recipes
